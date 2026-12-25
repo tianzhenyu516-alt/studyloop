@@ -1,0 +1,4 @@
+faster-whisper>=1.0
+av==12.3.0
+pypdf>=4.0
+pyinstaller>=6.0

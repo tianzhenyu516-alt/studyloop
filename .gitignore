@@ -1,0 +1,7 @@
+.venv/
+dist/
+build/
+out/
+out-real/
+__pycache__/
+*.spec
