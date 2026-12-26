@@ -1,19 +1,25 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
             artifact: StudyLoop-windows
             path: dist/StudyLoop.exe
+            asset: dist/StudyLoop.exe
           - os: macos-latest
             artifact: StudyLoop-macos
             path: dist/StudyLoop
+            asset: dist/StudyLoop-macos
           - os: ubuntu-latest
             artifact: StudyLoop-linux
             path: dist/StudyLoop
+            asset: dist/StudyLoop-linux
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -26,3 +32,11 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.path }}
+      - name: Attach to release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [ "${{ matrix.path }}" != "${{ matrix.asset }}" ]; then cp "${{ matrix.path }}" "${{ matrix.asset }}"; fi
+          gh release upload v0.1.0 "${{ matrix.asset }}" --clobber
