@@ -14,8 +14,10 @@ flashcards ready for Anki. StudyLoop closes that loop, locally and free.
 自动抓出的作业与截止日期、能直接导入 Anki 的复习卡。
 
 ## Download / 下载
-Windows / macOS / Linux builds are produced by GitHub Actions
-(see the **Actions** tab → latest `build` run → Artifacts).
+Windows / macOS / Linux builds are on the Releases page — download and run, no unzip needed:
+https://github.com/tianzhenyu516-alt/studyloop/releases/latest
+
+三个平台的包都在发布页，下载就能开，不用解压，也不用去 Actions 页找。
 
 ## Run from source / 源码运行
 ```bash
